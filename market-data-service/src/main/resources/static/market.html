@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Market Overview · MarketStream</title>
+  <link rel="stylesheet" href="/css/styles.css"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">
+    <svg width="28" height="28" viewBox="0 0 40 40" fill="none">
+      <rect width="40" height="40" rx="8" fill="#0066FF"/>
+      <path d="M10 28L20 12L30 28H10Z" fill="white" opacity="0.9"/>
+      <circle cx="20" cy="22" r="4" fill="white"/>
+    </svg>
+    <span>MarketStream</span>
+  </div>
+  <div class="nav-links">
+    <a href="/market" class="active">Overview</a>
+    <a href="/orderbook">Order Book</a>
+  </div>
+  <div class="nav-actions">
+    <span id="refresh-indicator" class="refresh-dot"></span>
+    <span id="last-updated" class="text-muted small"></span>
+    <form method="POST" action="/logout" style="display:inline">
+      <button type="submit" class="btn-ghost">Sign Out</button>
+    </form>
+  </div>
+</nav>
+
+<main class="container">
+  <div class="page-header">
+    <h2>Top 20 Spot Markets</h2>
+    <p class="text-muted">Sorted by 24h volume · Auto-refreshes every 10s</p>
+  </div>
+
+  <div id="error-banner" class="alert alert-error" style="display:none"></div>
+
+  <div class="table-wrapper">
+    <table class="market-table" id="ticker-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Symbol</th>
+          <th class="num">Last Price</th>
+          <th class="num">24h Change</th>
+          <th class="num">24h Volume (USDT)</th>
+          <th class="num">24h High</th>
+          <th class="num">24h Low</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="ticker-body">
+        <tr><td colspan="8" class="loading-cell">
+          <div class="spinner"></div> Loading market data…
+        </td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<script src="/js/market.js"></script>
+</body>
+</html>

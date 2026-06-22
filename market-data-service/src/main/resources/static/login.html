@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Market Data Service · Login</title>
+  <link rel="stylesheet" href="/css/styles.css"/>
+</head>
+<body class="auth-page">
+
+<div class="auth-card">
+  <div class="auth-logo">
+    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+      <rect width="40" height="40" rx="8" fill="#0066FF"/>
+      <path d="M10 28L20 12L30 28H10Z" fill="white" opacity="0.9"/>
+      <circle cx="20" cy="22" r="4" fill="white"/>
+    </svg>
+    <h1>MarketStream</h1>
+  </div>
+
+  <p class="auth-subtitle">Real-time OKX market data</p>
+
+  <div id="alert" class="alert" style="display:none"></div>
+
+  <form method="POST" action="/login" id="loginForm">
+    <div class="form-group">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" placeholder="alice or bob"
+             autocomplete="username" required/>
+    </div>
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="••••••••"
+             autocomplete="current-password" required/>
+    </div>
+    <button type="submit" class="btn-primary btn-full">Sign In</button>
+  </form>
+
+  <p class="auth-hint">Demo: alice / password123 &nbsp;·&nbsp; bob / password456</p>
+</div>
+
+<script>
+  // Show error/logout/expired messages from URL params
+  const params = new URLSearchParams(window.location.search);
+  const alert = document.getElementById('alert');
+  if (params.get('error')) {
+    alert.textContent = 'Invalid username or password.';
+    alert.className = 'alert alert-error';
+    alert.style.display = 'block';
+  } else if (params.get('logout')) {
+    alert.textContent = 'You have been logged out.';
+    alert.className = 'alert alert-info';
+    alert.style.display = 'block';
+  } else if (params.get('expired')) {
+    alert.textContent = 'Your session has expired. Please log in again.';
+    alert.className = 'alert alert-warning';
+    alert.style.display = 'block';
+  }
+</script>
+</body>
+</html>
